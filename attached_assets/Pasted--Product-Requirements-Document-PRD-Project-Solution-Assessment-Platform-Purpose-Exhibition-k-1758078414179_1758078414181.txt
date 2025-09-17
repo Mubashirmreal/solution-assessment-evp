@@ -1,0 +1,172 @@
+
+Product Requirements Document (PRD)
+Project: Solution Assessment Platform
+ Purpose: Exhibition/kiosk/web tool to assess business problem-solving skills using industry-based scenarios, AI feedback, and generous scoring.
+
+1. Goal
+Enable participants to:
+Enter basic details.
+
+Select an industry.
+
+Get a beginner-friendly business problem.
+
+Submit a short solution.
+
+Instantly receive a generous AI-based score and feedback.
+
+Experience must be simple, self-explanatory, and linear.
+
+
+2. Target Users
+Students
+
+Aspiring/early-stage entrepreneurs
+
+Working professionals exploring innovation
+
+Exhibition or event visitors
+
+
+3. Functional Requirements
+3.1. Home Screen
+Design: Centered content, logo on side/left.
+
+Content:
+
+“Edventure Incubation Foundation presents”
+
+“Solution Assessment”
+
+“Get Started” (CTA Button)
+
+
+3.2. How It Works Screen
+Content (Text explanation):
+
+Step-by-step overview:
+
+Enter your details
+
+Choose your industry
+
+Solve a real-world business challenge
+
+Instantly get your AI score and feedback
+
+Button: Continue
+
+
+3.3. User Details Input
+Form fields (all required, validation):
+
+Name (input)
+
+Phone Number (input, basic validation)
+
+Email (input, validate format)
+
+Profession (dropdown: Student, Working Professional, Founder, Other)
+
+Conditional logic:
+
+If "Working Professional" or "Founder": show input — Organization Name
+
+If "Student": popup/modal — College Name
+
+If "Other": input — “Please specify”
+
+Button: Next (enable after all mandatory fields filled)
+
+
+3.4. Industry Selection
+Prompt: “Which industry or sector are you most interested in or know about?”
+
+Options: Predefined list plus “Other” (free text).
+
+Button: Next
+
+
+3.5. Problem Presentation & Solution Input
+Logic: Fetch a random beginner-level problem (from JSON per selected industry).
+
+Display: Problem text.
+
+Prompt: “Describe your solution for this problem and how you’d implement it (Max 100 words).”
+
+Input: Multi-line text box, live word counter, enforce 100-word limit.
+
+Button: Submit
+
+
+3.6. AI Assessment & Feedback
+Trigger: On submit, send {user_solution, problem, context} to backend/AI (can be OpenAI API or local LLM).
+
+Scoring: Use generous JSON rubric: Clarity, Relevance, Feasibility, Innovation, Impact, Simplicity, etc. (all with upward bias).
+
+Display:
+
+Score (e.g., “Your Score: 87/100”)
+
+Friendly, positive feedback (AI or template: “Strength: … Suggestion: …”)
+
+Options: “Try Another Problem” or “Finish”
+
+
+3.7. General UX
+All content vertically and horizontally centered.
+
+Use modals for conditional/extra fields.
+
+Progress indication (e.g., steps at top, “Step 2 of 5”).
+
+Success/fail state handling (errors, feedback for missing info, etc.).
+
+Minimal distractions, easy navigation.
+
+
+4. Non-Functional Requirements
+Privacy: Show note about how data is used, especially name/email/phone.
+
+Performance: AI feedback should return in <3 seconds (cache or pre-fetch if possible).
+
+Accessibility: Large buttons, readable fonts, color contrast.
+
+Mobile-friendly: Must look good on tablets, touchscreens.
+
+Reliability: Autosave in local storage during input to prevent data loss.
+
+
+5. Technical Stack (Recommended for Replit MVP)
+Frontend: React.js (recommended: Vite template for speed)
+
+Styling: TailwindCSS or simple CSS-in-JS
+
+State Management: React state/hooks
+
+Forms: React Hook Form or basic controlled components
+
+AI Integration:
+
+Minimal backend using Flask or FastAPI (can host on Replit)
+
+Gemini API or similar for scoring & feedback (API key required)
+
+Industry questions and judging JSON stored locally (or in backend for easy editing)
+
+Conditional Rendering: Show/hide fields & popups based on selection
+
+
+6. Data Structure
+Problem bank (JSON, by industry, e.g., see above)
+
+Judgement criteria and scoring rubrics (JSON)
+
+User responses (to display feedback/restart)
+
+
+7. Nice-to-Have Features (Future)
+
+Analytics dashboard of most-attempted problems
+
+Multi-language support

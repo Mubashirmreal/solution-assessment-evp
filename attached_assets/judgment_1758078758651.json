@@ -1,0 +1,52 @@
+{
+  "criteria": [
+    {
+      "name": "Clarity of Solution",
+      "description": "Is the answer clearly explained, easy to understand, and directly addressing the question?",
+      "weight": 15,
+      "generous_guidance": "If the main idea is understandable, give at least 12/15. Award full marks for clear, well-structured responses."
+    },
+    {
+      "name": "Relevance",
+      "description": "Does the solution actually address the problem as described?",
+      "weight": 15,
+      "generous_guidance": "If the answer is mostly related (even if not perfect), score at least 12/15."
+    },
+    {
+      "name": "Feasibility",
+      "description": "Is the solution practical and realistic for a beginner in this scenario?",
+      "weight": 20,
+      "generous_guidance": "Unless the idea is totally unrealistic, give at least 14/20. For ideas with a plausible start, give 16+."
+    },
+    {
+      "name": "Innovation and Creativity",
+      "description": "Does the answer show any creativity, fresh perspective, or non-obvious approach?",
+      "weight": 15,
+      "generous_guidance": "If there’s any original element or twist, give at least 10/15."
+    },
+    {
+      "name": "Potential Impact",
+      "description": "Could the solution positively affect the intended group/community?",
+      "weight": 20,
+      "generous_guidance": "If any benefit is apparent, award at least 15/20. For social or local impact, be generous."
+    },
+    {
+      "name": "Simplicity",
+      "description": "Is the solution simple, not over-complicated, and easy to start?",
+      "weight": 10,
+      "generous_guidance": "Award 7+ if the solution is not overly complex, even if missing some details."
+    },
+    {
+      "name": "Sustainability (Optional)",
+      "description": "Considers long-term, environmental or ethical effects, if applicable.",
+      "weight": 5,
+      "generous_guidance": "Award any points if any positive long-term thinking is shown, even if minor."
+    }
+  ],
+  "scoring_rules": {
+    "total_score": 100,
+    "generous_minimum": 60,
+    "bonus_for_attempt": 5,
+    "feedback_style": "Highlight what was good, offer supportive, actionable improvement tips."
+  }
+}
